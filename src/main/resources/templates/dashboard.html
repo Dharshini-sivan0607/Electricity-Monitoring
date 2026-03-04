@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/">Electricity Bill Calculator</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="/dashboard/profile">Profile</a></li>
+                <li class="nav-item"><a class="nav-link" href="/bills/calculate">Calculate Bill</a></li>
+                <li class="nav-item"><a class="nav-link" href="/bills/history">Bill History</a></li>
+                <li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card p-3">
+                <h5 th:text="${user.fullName}"></h5>
+                <p th:text="${user.email}"></p>
+                <p><strong>Consumption (Avg):</strong> <span th:text="${averageConsumption}"></span> kWh</p>
+                <p><strong>Current Month:</strong> <span th:text="${currentConsumption}"></span> kWh</p>
+                <p><strong>Total Bills:</strong> <span th:text="${totalBills}"></span></p>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <div class="card p-3 mb-3">
+                <h5>Recent Bills</h5>
+                <table class="table">
+                    <thead>
+                        <tr><th>Period</th><th>Consumption (kWh)</th><th>Total (Rs.)</th><th>Actions</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="bill : ${recentBills}">
+                            <td th:text="${bill.month} + '/' + ${bill.year}"></td>
+                            <td th:text="${bill.consumption}"></td>
+                            <td th:text="${bill.totalBill}"></td>
+                            <td>
+                                <a th:href="@{'/bills/view/' + ${bill.id}}" class="btn btn-sm btn-outline-primary">View</a>
+                                <a th:href="@{'/bills/download-pdf/' + ${bill.id}}" class="btn btn-sm btn-primary">PDF</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card p-3">
+                <h5>Consumption Trend</h5>
+                <img th:src="@{/bills/chart/trend}" alt="Trend Chart" class="img-fluid">
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

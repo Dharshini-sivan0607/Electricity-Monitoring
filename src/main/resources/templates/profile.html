@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card p-4">
+                <h3>Profile</h3>
+                <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+                <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+                <form method="post" action="/dashboard/profile/update">
+                    <div class="mb-3">
+                        <label>Full Name</label>
+                        <input type="text" name="fullName" class="form-control" th:value="${user.fullName}">
+                    </div>
+                    <div class="mb-3">
+                        <label>Phone Number</label>
+                        <input type="text" name="phoneNumber" class="form-control" th:value="${user.phoneNumber}">
+                    </div>
+                    <div class="mb-3">
+                        <label>Meter Number</label>
+                        <input type="text" name="meterNumber" class="form-control" th:value="${user.meterNumber}">
+                    </div>
+
+                    <button class="btn btn-primary">Update Profile</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electricity Bill Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero {
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+            animation: fadeInDown 0.8s ease-in-out;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .btn-custom {
+            padding: 12px 40px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            margin: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-login {
+            background-color: white;
+            color: #667eea;
+            border: none;
+        }
+
+        .btn-login:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-register {
+            background-color: #ffd700;
+            color: #333;
+            border: none;
+        }
+
+        .btn-register:hover {
+            background-color: #ffed4e;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 50px;
+            padding: 0 20px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            color: white;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 0.8s ease-in-out;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>⚡ Electricity Bill Calculator</h1>
+        <p>Manage your electricity consumption and bills efficiently</p>
+        
+        <div>
+            <a href="/login" class="btn btn-custom btn-login">Login</a>
+            <a href="/register" class="btn btn-custom btn-register">Register Now</a>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <h3>📊 Smart Calculation</h3>
+                <p>Automatic bill calculation based on your meter readings</p>
+            </div>
+            <div class="feature-card">
+                <h3>💡 Energy Insights</h3>
+                <p>Get personalized energy-saving suggestions</p>
+            </div>
+            <div class="feature-card">
+                <h3>📈 Visual Analytics</h3>
+                <p>Track your consumption trends with charts</p>
+            </div>
+            <div class="feature-card">
+                <h3>📧 Digital Reports</h3>
+                <p>Download PDF bills and get instant notifications</p>
+            </div>
+            <div class="feature-card">
+                <h3>🏠 Flexible Billing</h3>
+                <p>Different rates for domestic and industrial users</p>
+            </div>
+            <div class="feature-card">
+                <h3>🔒 Secure & Fast</h3>
+                <p>Enterprise-level security for your data</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
